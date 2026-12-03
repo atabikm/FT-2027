@@ -1,0 +1,26 @@
+services:
+  cli:
+    build:
+      context: .
+      dockerfile: docker/php/Dockerfile
+      target: base
+    volumes:
+      - ./src:/var/www/html
+    environment:
+      COMPOSER_HOME: /tmp/composer
+    profiles: ["tools"]
+  db:
+    image: mariadb:10.11
+    environment:
+      MARIADB_DATABASE: chat
+      MARIADB_USER: chat
+      MARIADB_PASSWORD: secureito1209
+      MARIADB_ROOT_PASSWORD: secureito1209
+    volumes:
+      - db_data:/var/lib/mysql
+    healthcheck:
+      test: ["CMD", "healthcheck.sh", "--connect", "--innodb_initialized"]
+      timeout: 5s
+      retries: 5
+volumes:
+  db_data:
