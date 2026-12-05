@@ -1,5 +1,6 @@
 FROM php:8.4-fpm-bookworm AS base
-
+FROM base as fpm
+COPY docker/php/fpm/zz-app.conf /usr/local/etc/php-fpm.d/zz-app.conf
 RUN apt-get update && apt-get install -y --no-install-recommends \
         git unzip \
     && docker-php-ext-install pdo_mysql pcntl opcache \
