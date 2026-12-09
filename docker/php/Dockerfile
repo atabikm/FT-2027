@@ -1,6 +1,4 @@
 FROM php:8.4-fpm-bookworm AS base
-FROM base as fpm
-COPY docker/php/fpm/zz-app.conf /usr/local/etc/php-fpm.d/zz-app.conf
 RUN apt-get update && apt-get install -y --no-install-recommends \
         git unzip \
     && docker-php-ext-install pdo_mysql pcntl opcache \
@@ -10,3 +8,6 @@ COPY --from=composer:2 /usr/bin/composer /usr/bin/composer
 COPY docker/php/php.ini /usr/local/etc/php/conf.d/zz-app.ini
 
 WORKDIR /var/www/html
+
+FROM base AS fpm
+COPY docker/php/fpm/zz-app.conf /usr/local/etc/php-fpm.d/zz-app.conf
